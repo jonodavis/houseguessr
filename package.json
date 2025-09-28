@@ -1,0 +1,41 @@
+{
+  "name": "houseguessr",
+  "version": "0.1.0",
+  "description": "A fun guessing game for New Zealand house prices",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "bun --env-file=.env.local drizzle-kit generate",
+    "db:migrate": "bun --env-file=.env.local drizzle-kit migrate",
+    "db:studio": "bun --env-file=.env.local drizzle-kit studio",
+    "db:clear": "bun --env-file=.env.local src/db/clear.ts",
+    "db:seed": "bun --env-file=.env.local src/db/seed.ts",
+    "db:reset": "bun run db:clear && bun run db:seed",
+    "add-house": "bun --env-file=.env.local scripts/add-house.ts"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.10",
+    "@types/puppeteer": "^7.0.4",
+    "drizzle-kit": "^0.31.4",
+    "drizzle-orm": "^0.44.4",
+    "next": "15.4.6",
+    "puppeteer": "^24.16.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.4.6",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
